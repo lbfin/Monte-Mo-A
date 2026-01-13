@@ -32,7 +32,7 @@ api_key = os.environ["MISTRAL_API_KEY"]
 model = "pixtral-12b-2409"
 
 # Initialize the Mistral client
-client = Mistral(api_key="JpPD7Mcbkn4kt9EASK8FyXKT0s8zdNn5")
+client = Mistral(api_key= api_key)
 
 messages = [
     {

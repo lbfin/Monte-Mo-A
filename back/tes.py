@@ -10,6 +10,9 @@ from moviepy.editor import VideoFileClip
 from PIL import Image
 from transformers import BlipProcessor, BlipForConditionalGeneration, pipeline, WhisperProcessor, WhisperForConditionalGeneration
 
+# Load Mistral API key from environment variables
+api_key = os.environ["MISTRAL_API_KEY"]
+
 class DescripteurVideoAutomatique:
     def __init__(self, intervalle=5, top_n=10, utiliser_cuda=True):
         self.intervalle = intervalle
@@ -19,7 +22,7 @@ class DescripteurVideoAutomatique:
         self.chemin_video = None
         self.scenes = []
         self.descriptions = []
-        self.api_key_mistral = "JpPD7Mcbkn4kt9EASK8FyXKT0s8zdNn5"
+        self.api_key_mistral = api_key
         self.bibliotheque_path = "bibliotheque_videos.json"
 
     def generer_nom_descriptif(self, legendes, transcriptions):
